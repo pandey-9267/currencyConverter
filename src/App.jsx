@@ -16,13 +16,14 @@ function App() {
   const swap = () => {
     setFrom(to)
     setTo(from) // was setFrom(from)
-    setConvertedAmount(amount)
-    setAmount(convertedAmount)
+    setConvertedAmount(Number(amount.toFixed(3)))
+    setAmount(Number(convertedAmount.toFixed(3)))
   }
 
   const convert = () => {
-    setConvertedAmount(amount * CurrencyInfo[to])
+    setConvertedAmount(Number((amount * CurrencyInfo[to]).toFixed(3)))
   }
+
 
   return (
     <div
@@ -31,8 +32,18 @@ function App() {
         backgroundImage: `url('https://videocdn.cdnpk.net/videos/0a26681f-5f73-5019-b151-f5fb9daadc98/horizontal/thumbnails/large.jpg?semt=ais_hybrid&item_id=5220794&w=740&q=80')`,
       }}
     >
-      <div className="w-full">
-        <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+      <div className="w-full flex">
+
+        <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-black/30 mr-15 overflow-hidden">
+          <img
+            src="https://www.shutterstock.com/image-illustration/bullish-usd-bearish-inr-currency-260nw-2427323377.jpg"
+            alt="USD and INR currency"
+            className="w-full h-full object-cover rounded-lg"
+          />
+        </div>
+
+
+        <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-black/30">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -50,6 +61,8 @@ function App() {
                 onAmountChange={(amount) => setAmount(amount)}
               />
             </div>
+
+            {/* for the swap button */}
             <div className="relative w-full h-0.5">
               <button
                 type="button"
@@ -58,6 +71,7 @@ function App() {
                 swap
               </button>
             </div>
+
             <div className="w-full mt-1 mb-4">
               {/* To InputBox */}
               <InputBox
@@ -69,10 +83,11 @@ function App() {
                 amountDisable
               />
             </div>
+
             <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">
-              Convert {from.toUpperCase()} to
-              {to.toUpperCase()}
+              Convert {from.toUpperCase()} to {to.toUpperCase()}
             </button>
+
           </form>
         </div>
       </div>
